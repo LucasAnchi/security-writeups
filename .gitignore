@@ -1,0 +1,23 @@
+# Este repositório é PÚBLICO. Nada de saída bruta de ferramenta,
+# credencial ou artefato de máquina deve ser commitado.
+
+# Saídas de scan e dumps
+nmap/
+*.nmap
+*.gnmap
+*.xml
+loot/
+creds*
+*.hash
+*.kdbx
+
+# Chaves e sessões
+*.pem
+*.key
+id_rsa*
+*.ovpn
+
+# Sistema / Obsidian
+.obsidian/
+.trash/
+.DS_Store
