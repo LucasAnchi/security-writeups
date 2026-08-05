@@ -5,6 +5,11 @@ Repositório de estudo em **segurança ofensiva / pentest**, com anotações pr�
 > [!note] Ética
 > Todos os write-ups foram feitos em **ambientes autorizados** (TryHackMe, HackTheBox e CTFs). Flags, senhas e credenciais são **redigidas** — o foco é a metodologia e o raciocínio, não as respostas. Nenhum conteúdo de máquina ativa é publicado.
 
+> [!important] Conteúdo pago
+> **Write-ups completos apenas de rooms gratuitos.** Conteúdo de assinatura aparece aqui somente como **nota conceitual própria** — a técnica explicada com minhas palavras, sem o caminho de solução específico daquela máquina.
+>
+> A distinção é intencional: num room pago, o produto vendido é justamente o caminho de ataque, então redigir a flag não bastaria. Nada neste repositório reproduz enunciado de tarefa, texto de lição ou material das plataformas — apenas anotações autorais sobre conceitos de domínio público.
+
 ---
 
 ## 📝 Write-ups
