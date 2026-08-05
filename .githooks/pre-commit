@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Bloqueia commit de flags, credenciais e chaves neste repositório PÚBLICO.
+# O histórico do git é permanente: um segredo commitado não sai com `git rm`.
+#
+# Ativação (necessária uma vez por clone):
+#   git config core.hooksPath .githooks
+#
+# Emergência: `git commit --no-verify` pula esta verificação.
+
+set -uo pipefail
+
+RED=$'\033[1;31m'; YEL=$'\033[1;33m'; DIM=$'\033[2m'; RST=$'\033[0m'
+achados=0
+
+# Só arquivos adicionados/modificados; o próprio hook é ignorado para não
+# disparar nos padrões que ele mesmo contém.
+arquivos=$(git diff --cached --name-only --diff-filter=ACM | grep -v '^\.githooks/' || true)
+[ -z "$arquivos" ] && exit 0
+
+alerta() {
+  printf '%s\n' "${RED}✖ $1${RST}"
+  printf '%s\n' "${DIM}$2${RST}"
+  achados=$((achados + 1))
+}
+
+# --- 1. Arquivos que nunca devem entrar -------------------------------------
+proibidos=$(printf '%s\n' "$arquivos" \
+  | grep -iE '\.(pem|key|ovpn|kdbx|jtr|hash)$|(^|/)(id_rsa|id_ed25519|\.env)' || true)
+if [ -n "$proibidos" ]; then
+  alerta "Arquivo sensível no stage:" "$proibidos"
+fi
+
+# --- 2. Conteúdo das linhas ADICIONADAS -------------------------------------
+# Placeholders legítimos (FLAG{REDACTED}, <senha-redigida>, etc.) são liberados.
+adicionadas=$(git diff --cached -U0 -- $arquivos 2>/dev/null \
+  | grep '^+' | grep -v '^+++' || true)
+
+filtrar() {
+  grep -viE 'REDACTED|redigid|<[a-z-]*(senha|password|flag|token|hash)[a-z-]*>|placeholder|exemplo' || true
+}
+
+# Flags de CTF com conteúdo real
+hits=$(printf '%s\n' "$adicionadas" \
+  | grep -oiE '(thm|htb|flag|ctf|picoctf)\{[^}]{3,}\}' | filtrar)
+[ -n "$hits" ] && alerta "Flag não redigida:" "$hits"
+
+# Chaves privadas
+hits=$(printf '%s\n' "$adicionadas" \
+  | grep -oE 'BEGIN [A-Z ]*PRIVATE KEY' || true)
+[ -n "$hits" ] && alerta "Chave privada:" "$hits"
+
+# Hashes de /etc/shadow (crypt) e NTLM
+hits=$(printf '%s\n' "$adicionadas" \
+  | grep -oE '\$(1|5|6|2[aby]|y)\$[A-Za-z0-9./]{12,}' | filtrar)
+[ -n "$hits" ] && alerta "Hash de senha:" "$hits"
+
+# Atribuição de senha com valor concreto.
+# Exige um valor "real": nada de <placeholder>, $VAR ou string vazia.
+# Pontuação de markdown (crase, parênteses, vírgula) encerra o valor, senão
+# exemplos didáticos como `token=1234` viram falso positivo ao emendar os
+# caracteres seguintes. Mínimo de 8 caracteres pelo mesmo motivo.
+hits=$(printf '%s\n' "$adicionadas" \
+  | grep -oiE '(password|senha|passwd|secret|token|api[_-]?key)[[:space:]]*[:=][[:space:]]*[^<$`(),;[:space:]"'"'"'][^`(),;[:space:]"'"'"']{7,}' \
+  | filtrar)
+[ -n "$hits" ] && alerta "Credencial com valor concreto:" "$hits"
+
+# --- Veredito ---------------------------------------------------------------
+if [ "$achados" -gt 0 ]; then
+  printf '\n%s\n' "${RED}Commit bloqueado — $achados verificação(ões) falharam.${RST}"
+  printf '%s\n' "${YEL}Este repositório é público e o histórico do git é permanente.${RST}"
+  printf '%s\n' "${DIM}Redija o valor (FLAG{REDACTED}, <senha-redigida>) e refaça o stage."
+  printf '%s\n' "Falso positivo? git commit --no-verify${RST}"
+  exit 1
+fi
+
+exit 0

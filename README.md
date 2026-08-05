@@ -40,10 +40,17 @@ Anotações próprias, organizadas por trilha e tópico.
 
 ```
 ├── README.md                     # este índice
+├── .githooks/pre-commit          # barreira contra flags/credenciais
 ├── Write-ups/
 │   ├── writeup-template.md        # modelo reutilizável
 │   └── <plataforma>/<maquina>.md
 └── Jr Penetration Tester/         # notas de estudo por trilha
+```
+
+Após clonar, ative a verificação de segredos — ela não vem ligada por padrão:
+
+```bash
+git config core.hooksPath .githooks
 ```
 
 ---
