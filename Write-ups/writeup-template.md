@@ -23,7 +23,7 @@
 
 ## 1. Enumeração
 
-> Objetivo: entender a superfície do alvo antes de atacar. Ver [[Guided Pentest - Infrastructure#Enumeração]].
+> Objetivo: entender a superfície do alvo antes de atacar. Ver [Enumeração](<../Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Infraestrutura.md#enumeração>).
 
 ```bash
 export TARGET=10.10.10.10

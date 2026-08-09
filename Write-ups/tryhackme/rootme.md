@@ -21,7 +21,7 @@ A máquina expõe um servidor web Apache com PHP e um painel de upload de arquiv
 
 ## 1. Enumeração
 
-> Objetivo: entender a superfície do alvo antes de atacar. Ver [[Guided Pentest - Infrastructure#Enumeração]].
+> Objetivo: entender a superfície do alvo antes de atacar. Ver [Enumeração](<../../Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Infraestrutura.md#enumeração>).
 
 ```bash
 export TARGET=10.67.135.220
@@ -49,7 +49,7 @@ gobuster dir -u http://$TARGET -w /usr/share/wordlists/dirb/common.txt
 - `/panel/` → página de **upload de arquivos**.
 - `/uploads/` → onde os arquivos enviados são armazenados (e acessíveis via URL).
 
-A combinação "upload + diretório público servido pelo Apache com PHP" é o cenário clássico de RCE via upload. Ver [[Guided Pentest - Web#Funções de Upload]].
+A combinação "upload + diretório público servido pelo Apache com PHP" é o cenário clássico de RCE via upload. Ver [Funções de Upload](<../../Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Web.md#funções-de-upload>).
 
 ---
 
@@ -59,7 +59,7 @@ A combinação "upload + diretório público servido pelo Apache com PHP" é o c
 
 **Primeiro obstáculo:** ao enviar um `.php`, a aplicação respondeu que **PHP não é aceito** — há uma validação de extensão.
 
-**Testes de bypass considerados** (validação por blacklist costuma ser incompleta — ver [[Guided Pentest - Web#Funções de Upload]]):
+**Testes de bypass considerados** (validação por blacklist costuma ser incompleta — ver [Funções de Upload](<../../Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Web.md#funções-de-upload>)):
 
 | # | Técnica | Resultado |
 |---|---|---|
@@ -175,4 +175,4 @@ flag 2 = THM{REDACTED}
 - Room: [TryHackMe — RootMe](https://tryhackme.com/room/rrootme)
 - [pentestmonkey/php-reverse-shell](https://github.com/pentestmonkey/php-reverse-shell)
 - [GTFOBins — python (SUID)](https://gtfobins.github.io/gtfobins/python/#suid)
-- Notas relacionadas: [[Guided Pentest - Web#Funções de Upload]] · [[Guided Pentest - Web#RCE (Remote Code Execution)]] · [[Guided Pentest - Infrastructure#Enumeração]]
+- Notas relacionadas: [Funções de Upload](<../../Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Web.md#funções-de-upload>) · [RCE (Remote Code Execution)](<../../Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Web.md#rce-remote-code-execution>) · [Enumeração](<../../Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Infraestrutura.md#enumeração>)

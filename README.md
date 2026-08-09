@@ -26,13 +26,16 @@ Repositório de estudo em **segurança ofensiva / pentest**, com anotações pr�
 
 Anotações próprias, organizadas por trilha e tópico.
 
-### Jr Penetration Tester
+### Pentester Júnior
 
 | Nota | Tópicos |
 |---|---|
-| [Dive Into Pentesting](<Jr Penetration Tester/Penetration Testing Foundations/Dive Into Pentesting.md>) | Fundamentos, vulnerabilidade/ameaça/risco, mindset, ética |
-| [Guided Pentest - Web](<Jr Penetration Tester/Penetration Testing Foundations/Guided Pentest - Web.md>) | IDOR, recuperação de senha fraca, upload, RCE |
-| [Guided Pentest - Infrastructure](<Jr Penetration Tester/Penetration Testing Foundations/Guided Pentest - Infrastructure.md>) | Enumeração passiva/ativa, análise de vulnerabilidades |
+| [Introdução ao Pentest](<Pentester Júnior/Fundamentos de Pentest/Introdução ao Pentest.md>) | Fundamentos, vulnerabilidade/ameaça/risco, mindset, ética |
+| [Pentest Guiado - Web](<Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Web.md>) | IDOR, recuperação de senha fraca, upload, RCE |
+| [Pentest Guiado - Infraestrutura](<Pentester Júnior/Fundamentos de Pentest/Pentest Guiado - Infraestrutura.md>) | Enumeração passiva/ativa, análise de vulnerabilidades |
+| [Frameworks de Pentest](<Pentester Júnior/Fundamentos de Pentest/Frameworks de Pentest.md>) | OSSTMM, OWASP WSTG, NIST 800-115, PTES, ISSAF |
+| [Reconhecimento Passivo](<Pentester Júnior/Reconhecimento de Rede/Reconhecimento Passivo.md>) | DNS, whois, crt.sh, redes sociais, Shodan/Censys |
+| [Reconhecimento Ativo](<Pentester Júnior/Reconhecimento de Rede/Reconhecimento Ativo.md>) | ICMP, ARP, Nmap, tipos de scan, banner grabbing |
 
 ---
 
@@ -44,7 +47,7 @@ Anotações próprias, organizadas por trilha e tópico.
 ├── Write-ups/
 │   ├── writeup-template.md        # modelo reutilizável
 │   └── <plataforma>/<maquina>.md
-└── Jr Penetration Tester/         # notas de estudo por trilha
+└── Pentester Júnior/              # notas de estudo por trilha
 ```
 
 Após clonar, ative a verificação de segredos — ela não vem ligada por padrão:
