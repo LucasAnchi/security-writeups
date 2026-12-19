@@ -36,6 +36,7 @@ Anotações próprias, organizadas por trilha e tópico.
 | [Frameworks de Pentest](<Pentester Júnior/Fundamentos de Pentest/Frameworks de Pentest.md>) | OSSTMM, OWASP WSTG, NIST 800-115, PTES, ISSAF |
 | [Reconhecimento Passivo](<Pentester Júnior/Reconhecimento de Rede/Reconhecimento Passivo.md>) | DNS, whois, crt.sh, redes sociais, Shodan/Censys |
 | [Reconhecimento Ativo](<Pentester Júnior/Reconhecimento de Rede/Reconhecimento Ativo.md>) | ICMP, ARP, Nmap, tipos de scan, banner grabbing |
+| [Forca Bruta em senhas](<Pentester Júnior/Ataques a Senhas/Forca Bruta em senhas.md>) | ICMP, ARP, Nmap, tipos de scan, banner grabbing |
 
 ---
 
