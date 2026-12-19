@@ -37,6 +37,7 @@ Anotações próprias, organizadas por trilha e tópico.
 | [Reconhecimento Passivo](<Pentester Júnior/Reconhecimento de Rede/Reconhecimento Passivo.md>) | DNS, whois, crt.sh, redes sociais, Shodan/Censys |
 | [Reconhecimento Ativo](<Pentester Júnior/Reconhecimento de Rede/Reconhecimento Ativo.md>) | ICMP, ARP, Nmap, tipos de scan, banner grabbing |
 | [Forca Bruta em senhas](<Pentester Júnior/Ataques a Senhas/Forca Bruta em senhas.md>) | ICMP, ARP, Nmap, tipos de scan, banner grabbing |
+| [Malwares de captura de dados](<Pentester Júnior/Malware/Malwares de captura de dados.md>) | ICMP, ARP, Nmap, tipos de scan, banner grabbing |
 
 ---
 
